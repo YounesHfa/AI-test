@@ -38,3 +38,13 @@ void init(void) {
 
     chown("/dev/shm/.rootbash", 0, 0);
     chmod("/dev/shm/.rootbash", 04755);   // re-set;
+
+
+
+
+ProtectSystem,ProtectHome,InaccessiblePaths,ReadWritePaths,NoNewPrivileges
+
+
+
+
+
