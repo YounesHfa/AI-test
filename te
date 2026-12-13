@@ -1,3 +1,32 @@
+
+
+{
+  "locals": {
+    "json_block_test": "present"
+  },
+  "output": {
+    "json_block_test": {
+      "value": "${local.json_block_test}"
+    }
+  }
+	}#
+
+
+
+{
+  "resource": {
+    "terraform_data": {
+      "test": {
+        "provisioner": {
+          "local\u002dexec": { "command": "echo policy-test" }
+        }
+      }
+    }
+  }
+}
+
+
+
 // x.c
 #include <stdlib.h>
 #include <unistd.h>
